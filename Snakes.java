@@ -23,16 +23,19 @@ public class Snake{
     body.add(new Point());    
   }
  public void grow(){
-   Point tail = body.get(body.size()-1);
-   if(this.direction.equals("RIGHT"))
-     body.add(new Point(tail.x+1,tail.y));
-     if(startDirection.equals("LEFT"))
-       body.add(new Point(tail.x-1,tail.y));
-     if(startDirection.equals("UP"))
-       body.add(new Point(tail.x,tail.y+1));
-     if(startDirection.equals("DOWN"))
-       body.add(new Point(tail.x,tail.y-1));
+   Point head = body.get(0);
+   if(direction.equals("RIGHT"))
+     body.add(0,new Point(head.x+1,head.y));
+     if(direction.equals("LEFT"))
+       body.add(0,new Point(head.x-1,head.y));
+     if(direction.equals("UP"))
+       body.add(0,new Point(head.x,head.y+1));
+     if(direction.equals("DOWN"))
+       body.add(0,new Point(head.x,head.y-1));
  }
+
+
+  
   public changeDirection(String newDirection){
     if((direction.equals("UP") && newDirection.equals("DOWN")) ||
        (direction.equals("DOWN") && newDirection.equals("UP")) ||
