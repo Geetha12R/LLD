@@ -21,7 +21,14 @@ public class Snake {
       if (startDirection.equals("DOWN"))
         body.add(new Point(startX, startY + i));
     }
-    body.add(new Point());
+  }
+
+  public String getDirection() {
+    return direction;
+  }
+
+  public ArrayList<Point> getBody() {
+    return body;
   }
 
   public void grow() {
@@ -46,7 +53,7 @@ public class Snake {
       body.add(0, new Point(head.x, head.y + 1));
     if (direction.equals("DOWN"))
       body.add(0, new Point(head.x, head.y - 1));
-    bod.remove(body.size() - 1);
+    body.remove(body.size() - 1);
   }
 
   public void setDirection(String newDirection) {
