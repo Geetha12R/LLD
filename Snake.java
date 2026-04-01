@@ -49,25 +49,29 @@ public class Snake {
     bod.remove(body.size() - 1);
   }
 
-  public changeDirection(String newDirection){
+  public void setDirection(String newDirection){
     if((direction.equals("UP") && newDirection.equals("DOWN")) ||
        (direction.equals("DOWN") && newDirection.equals("UP")) ||
        (direction.equals("RIGHT") && newDirection.equals("LEFT")) ||
        (direction.equals("LEFT") && newDirection.equals("RIGHT"))){
       System.out.println("Invalid direction change");
        }
-    else{
-      Point head = body.get(0);
-      if(startDirection.equals("RIGHT"))
-        body.add(new Point(startX-i,startY));
-        if(startDirection.equals("LEFT"))
-          body.add(new Point(startX+i,startY));
-        if(startDirection.equals("UP"))
-          body.add(new Point(startX,startY-i));
-        if(startDirection.equals("DOWN"))
-          body.add(new Point(startX,startY+i));
-    }
-
+  else
+      this.direction=newDirection;
   }
+  // public changeDirection(String newDirection){
+    
+  //     Point head = body.get(0);
+  //     if(startDirection.equals("RIGHT"))
+  //       body.add(new Point(startX-i,startY));
+  //       if(startDirection.equals("LEFT"))
+  //         body.add(new Point(startX+i,startY));
+  //       if(startDirection.equals("UP"))
+  //         body.add(new Point(startX,startY-i));
+  //       if(startDirection.equals("DOWN"))
+  //         body.add(new Point(startX,startY+i));
+  //   }
+
+  
 
 }
