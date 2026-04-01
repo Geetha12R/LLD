@@ -1,9 +1,10 @@
 class Main {
   public static void main(String[] args) {
         // Create a new Snake object
-            Snake snakeOb = new 
+            Snake snakeOb = new Snake();
 ;        // Test the accessor methods
         // Intialize the body and direction variables here
+        snakeOb
         // Invoke the methods of snake object here
 
         System.out.println("Initial Body: " + body);
