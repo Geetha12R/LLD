@@ -31,6 +31,39 @@ class Main {
             body = snakeOb.getBody();
             System.out.println("Body after growing: " + body);
 
+            // Test 5
+            snakeOb.setDirection("UP");
+            direction = snakeOb.getDirection();
+            System.out.println("New Direction: " + direction);
+
+            // Test 6
+            Snake newSnake = new Snake(2, 2, "UP", 4);
+            direction = newSnake.getDirection();
+            body = newSnake.getBody();
+            System.out.println("Initial Direction: " + direction);
+            System.out.println("Initial Body: " + body);
+
+            // Test 7
+            newSnake.setDirection("LEFT");
+            newSnake.grow();
+            direction = newSnake.getDirection();
+            body = newSnake.getBody();
+            System.out.println("New Direction: " + direction);
+            System.out.println("Body after growing: " + body);
+
+            // Test 8
+            newSnake.grow();
+            body = newSnake.getBody();
+            System.out.println("Body after growing: " + body);
+
+            // Test 9
+            newSnake.setDirection("LEFT");
+            newSnake.move();
+            direction = newSnake.getDirection();
+            body = newSnake.getBody();
+            System.out.println("New Direction: " + direction);
+            System.out.println("Body after moving: " + body);
+
             // Try accessing and modifying the body directly (should not be allowed)
 
             // Try modifying the direction directly (should not be allowed)
