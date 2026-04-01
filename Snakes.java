@@ -1,10 +1,15 @@
-public Class Snake{
+import java.awt.Point;
+import java.util.*;
 
-  private char direction;
+public class Snake{
+
+  private String direction;
   private ArrayList<Point> body;
-  private int score;
-  private int speed;
-  private int length;
+  public Snake(){
+    direction = "RIGHT";
+    body = new ArrayList<Point>();
+    body.add(new Point(0,0));    
+  }
 
 
   
