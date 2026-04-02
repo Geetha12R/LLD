@@ -34,11 +34,11 @@ class QuestionType {
     sc.close();
   }
 
-  private String getAnswer() {
+  protected String getAnswer() {
     return answer;
   }
 
-  private void setAnswer(String answer) {
+  protected void setAnswer(String answer) {
     this.answer = answer;
   }
 
@@ -57,20 +57,40 @@ class ShortAnswerQuestion extends QuestionType {
   ShortAnswerQuestion() {
     super("SHORT ANSWER", "What is the capital of India?");
   }
+
   @Override
-    public void acceptResponse(String answer) {
-      Scanner sc = new Scanner(System.in);
-      System.out.println("Enter your answer: ");
+  public void acceptResponse(String answer) {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter your answer: ");
+    String s = sc.nextLine();
+    if (s.length() > 30)
+      System.out.println("Response should be limited to 30 characters.");
+    else
       setAnswer(sc.nextLine());
-      sc.close();
-    }
+    sc.close();
+  }
 }
 
 class LongAnswerQuestion extends QuestionType {
 
-  ShortAnswerQuestion() {
-    super("SHORT ANSWER", "What is the capital of India?");
+  LongAnswerQuestion() {
+    super("LONG ANSWER", "Describe your weekend plans.");
   }
-  
+}
 
+class SingleAnswerMCQ extends QuestionType {
+  List<String> options = new ArrayList<>();
+
+  SingleAnswerMCQ() {
+    super("Single Answer MCQ", "What is the capital of France?");
+    options.add("London");
+    options.add("Paris");
+    options.add("Berlin");
+    options.add("Madrid");
+  }
+  public void displayOptions(){
+    for (String option : options){
+       System.out.println(option);
+    }
+  }
 }
