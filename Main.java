@@ -35,16 +35,18 @@ public class Main {
 
     // Test Multiple Answer MCQ
     System.out.println("--- Multiple Answer MCQ ---");
-    MultipleAnswerMCQ multiQ = new MultipleAnswerMCQ();
+    MultipleAnswerMCQ multiQ = new MultipleAnswerMCQ("Select your favorite colors.",
+        new String[] { "Green", "Blue", "White", "Violet" });
     multiQ.displayQuestionType();
     multiQ.displayQuestion();
     multiQ.displayOptions();
     multiQ.acceptResponse("Red Blue");
     multiQ.getAnswer();
+    System.out.println();
 
     // Test invalid input
     System.out.println("--- Short Answer Question ---");
-    ShortAnswerQuestion shortQ2 = new ShortAnswerQuestion();
+    ShortAnswerQuestion shortQ2 = new ShortAnswerQuestion("What is your favorite book?");
     shortQ2.displayQuestionType();
     shortQ2.displayQuestion();
     shortQ2.acceptResponse("What is your favorite book?");

@@ -16,16 +16,8 @@ class QuestionType {
 
   QuestionType(String qType, String qText) {
     this.questionText = qText;
-    if (qType.trim().equals("SHORT ANSWER"))
-      this.type = QType.SHORT_ANSWER;
-    else if (qType.trim().equals("LONG ANSWER"))
-      this.type = QType.LONG_ANSWER;
-    else if (qType.trim().equals("SINGLE ANSWER MCQ"))
-      this.type = QType.SINGLE_ANSWER_MCQ;
-    else if (qType.trim().equals("MULTIPLE ANSWER MCQ"))
-      this.type = QType.MULTIPLE_ANSWER_MCQ;
-    else
-      System.out.println("Invalid Question Type");
+    this.type = QType.MULTIPLE_ANSWER_MCQ;
+
   }
 
   public void acceptResponse(String answer) {
@@ -53,7 +45,7 @@ class QuestionType {
 class ShortAnswerQuestion extends QuestionType {
 
   ShortAnswerQuestion(String question) {
-    super("SHORT ANSWER", question);
+    super(QType.SHORT_ANSWER, question);
   }
 
   @Override
@@ -68,7 +60,7 @@ class ShortAnswerQuestion extends QuestionType {
 class LongAnswerQuestion extends QuestionType {
 
   LongAnswerQuestion(String question) {
-    super("LONG ANSWER", question);
+    super(QType.LONG_ANSWER, question);
   }
 }
 
@@ -76,7 +68,7 @@ class SingleAnswerMCQ extends QuestionType {
   List<String> options = new ArrayList<>();
 
   SingleAnswerMCQ(String question, String[] option) {
-    super("SINGLE ANSWER MCQ", question);
+    super(QType.SINGLE_ANSWER_MCQ, question);
     for (String each : option) {
       options.add(each);
     }
@@ -97,7 +89,7 @@ class MultipleAnswerMCQ extends QuestionType {
   List<String> userResponses = new ArrayList<>();
 
   MultipleAnswerMCQ(String question, String[] option) {
-    super("MULTIPLE ANSWER MCQ", question);
+    super(QType.MULTIPLE_ANSWER_MCQ, question);
     for (String each : option) {
       options.add(each);
     }
