@@ -14,9 +14,9 @@ class QuestionType {
   QType type;
   String answer;
 
-  QuestionType(String qType, String qText) {
+  QuestionType(QType qType, String qText) {
     this.questionText = qText;
-    this.type = QType.MULTIPLE_ANSWER_MCQ;
+    this.type = qType;
 
   }
 
@@ -50,9 +50,10 @@ class ShortAnswerQuestion extends QuestionType {
 
   @Override
   public void acceptResponse(String answer) {
-    if (answer.length() > 30)
+    if (answer.length() > 30) {
+      System.out.println("Reject user response: " + answer);
       System.out.println("Response should be limited to 30 characters.");
-    else
+    } else
       setAnswer(answer);
   }
 }

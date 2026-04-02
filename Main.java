@@ -49,8 +49,8 @@ public class Main {
     ShortAnswerQuestion shortQ2 = new ShortAnswerQuestion("What is your favorite book?");
     shortQ2.displayQuestionType();
     shortQ2.displayQuestion();
-    shortQ2.acceptResponse("What is your favorite book?");
-    // shortQ2.getAnswer();
+    shortQ2.acceptResponse("I cannot think of anyone particular book as my favourite.");
+    shortQ2.getAnswer();
 
     System.out.println();
   }
