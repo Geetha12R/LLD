@@ -11,9 +11,8 @@ class QuestionType {
   QType type;
   String answer;
 
-  QuestionType(String qType, String qText, String answer) {
+  QuestionType(String qType, String qText) {
     this.questionText = qText;
-    this.answer = answer;
     if (qType.trim().equals("SHORT ANSWER"))
       this.type = QType.SHORT_ANSWER;
     else if (qType.trim().equals("LONG ANSWER"))
@@ -26,6 +25,14 @@ class QuestionType {
       System.out.println("Invalid Question Type");
   }
 
+  public String getAnswer() {
+    return answer;
+  }
+
+  public void setAnswer(String answer) {
+    this.answer = answer;
+  }
+
   public void displayQuestion() {
     System.out.println(" Question: " + questionText);
   }
@@ -36,12 +43,16 @@ class QuestionType {
 
 }
 
-class  ShortAnswerQuestion extends QuestionType{
+class ShortAnswerQuestion extends QuestionType {
 
   String answer;
 
-  ShortAnswerQuestion(){
-    
+  ShortAnswerQuestion() {
+    super("SHORT ANSWER", "What is the capital of India?");
   }
-  
+
+  public void acceptResponse(String answer){
+    this.answer = answer;
+  }
+
 }
