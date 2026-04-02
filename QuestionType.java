@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.Scanner;
 
 enum QType {
@@ -6,6 +7,8 @@ enum QType {
   SINGLE_ANSWER_MCQ,
   MULTIPLE_ANSWER_MCQ
 };
+
+import java.util.ArrayList;
 
 class QuestionType {
 
@@ -34,8 +37,8 @@ class QuestionType {
     sc.close();
   }
 
-  protected String getAnswer() {
-    return answer;
+  protected void getAnswer() {
+    System.out.println("Accept user response: " + answer);
   }
 
   protected void setAnswer(String answer) {
@@ -98,23 +101,41 @@ class SingleAnswerMCQ extends QuestionType {
   }
 }
 
-class MultipleAnswerMCQ extends QuestionType{
-    List<String> options = new ArrayList<>();
+class MultipleAnswerMCQ extends QuestionType {
+  List<String> options = new ArrayList<>();
+  List<String> userResponses = new ArrayList<>();
 
-    MultipleAnswerMCQ() {
-      super("Multiple Answer MCQ", "Select your favorite colors.");
-      options.add("Red");
-      options.add("Green");
-      options.add("Blue");
-      options.add("White");
+  MultipleAnswerMCQ() {
+    super("Multiple Answer MCQ", "Select your favorite colors.");
+    options.add("Red");
+    options.add("Green");
+    options.add("Blue");
+    options.add("White");
+  }
+
+  public void displayOptions() {
+    char label = 'a';
+    for (String option : options) {
+      System.out.print(label + ")" + option + " ");
+      label++;
     }
+  }
 
-    public void displayOptions() {
-      char label = 'a';
-      for (String option : options) {
-        System.out.print(label + ")" + option + " ");
-        label++;
-      }
+  @Override
+  public void acceptResponse(String answer) {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter your answer: ");
+    String s[] = sc.nextLine().split(" ");
+    for (String each : s) {
+      userResponses.add(each);
+    }
+  }
+
+  @Override
+  protected void getAnswer() {
+    System.out.print("Accept user response: ");
+    for (String each : s) {
+      System.out.print(each + " ");
     }
   }
 }
