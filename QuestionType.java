@@ -116,8 +116,10 @@ class MultipleAnswerMCQ extends QuestionType {
   @Override
   protected void getAnswer() {
     System.out.print("User response: ");
+    char label = 'a';
     for (String each : userResponses) {
-      System.out.print(each + " ");
+      System.out.print(label + ") " + each + " ");
+      label++;
     }
     System.out.println();
   }
