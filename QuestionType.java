@@ -9,8 +9,9 @@ class QuestionType {
 
   String questionText;
   QType type;
+  String answer;
 
-  QuestionType(String qType, String qText) {
+  QuestionType(String qType, String qText, String answer) {
     this.questionText = qText;
     this.type = QType.SHORT_ANSWER;
     if (qType.trim().equals("SHORT ANSWER"))
@@ -37,7 +38,7 @@ class QuestionType {
 
 class  ShortAnswerQuestion extends QuestionType{
 
-  char[] answer;
+  String answer;
 
   ShortAnswerQuestion
   
