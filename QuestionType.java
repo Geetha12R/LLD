@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 enum QType {
   SHORT_ANSWER,
   LONG_ANSWER,
@@ -45,14 +47,11 @@ class QuestionType {
 
 class ShortAnswerQuestion extends QuestionType {
 
-  String answer;
 
   ShortAnswerQuestion() {
     super("SHORT ANSWER", "What is the capital of India?");
   }
 
-  public void acceptResponse(String answer){
-    this.answer = answer;
-  }
+
 
 }
