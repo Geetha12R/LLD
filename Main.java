@@ -1,24 +1,45 @@
-import java.util.ArrayList;
-import java.util.List;
-
 public class Main {
     public static void main(String[] args) {
 
-       // Create a new Question Type object
+        // Test Short Answer Question
+        System.out.println("--- Short Answer Question ---");
+        ShortAnswerQuestion shortQ = new ShortAnswerQuestion();
+        shortQ.displayQuestionType();
+        shortQ.displayQuestion();
+        shortQ.acceptResponse("New Delhi");
+        shortQ.getAnswer();
 
-        // Test the accessor methods
-        // Intialize the question text and user response variables here
-        // Invoke the methods of question  object here
-        System.out.println("Display Question: " + displayQuestion());
-        System.out.println("Accept User Response: " + acceptResponse());
+        System.out.println();
 
-      // Test Short answer question 
-      
-      // Test Long answer question
+        // Test Long Answer Question
+        System.out.println("--- Long Answer Question ---");
+        LongAnswerQuestion longQ = new LongAnswerQuestion();
+        longQ.displayQuestionType();
+        longQ.displayQuestion();
+        longQ.acceptResponse("I plan to go hiking and visit a local museum.");
+        longQ.getAnswer();
 
-      // Test Single answer based MCQ
+        System.out.println();
 
-      // Test Multiple answer based MCQ
-      
+        // Test Single Answer MCQ
+        System.out.println("--- Single Answer MCQ ---");
+        SingleAnswerMCQ singleQ = new SingleAnswerMCQ();
+        singleQ.displayQuestionType();
+        singleQ.displayQuestion();
+        singleQ.displayOptions();
+        singleQ.acceptResponse("b");
+        singleQ.getAnswer();
+
+        System.out.println();
+
+        // Test Multiple Answer MCQ
+        System.out.println("--- Multiple Answer MCQ ---");
+        MultipleAnswerMCQ multiQ = new MultipleAnswerMCQ();
+        multiQ.displayQuestionType();
+        multiQ.displayQuestion();
+        multiQ.displayOptions();
+        multiQ.acceptResponse("a c");
+        multiQ.getAnswer();
+
     }
 }

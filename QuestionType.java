@@ -1,5 +1,5 @@
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 enum QType {
   SHORT_ANSWER,
@@ -7,8 +7,6 @@ enum QType {
   SINGLE_ANSWER_MCQ,
   MULTIPLE_ANSWER_MCQ
 };
-
-import java.util.ArrayList;
 
 class QuestionType {
 
@@ -21,24 +19,21 @@ class QuestionType {
     if (qType.trim().equals("SHORT ANSWER"))
       this.type = QType.SHORT_ANSWER;
     else if (qType.trim().equals("LONG ANSWER"))
-      this.type = QType.SHORT_ANSWER;
+      this.type = QType.LONG_ANSWER;
     else if (qType.trim().equals("SINGLE ANSWER MCQ"))
-      this.type = QType.SHORT_ANSWER;
+      this.type = QType.SINGLE_ANSWER_MCQ;
     else if (qType.trim().equals("MULTIPLE ANSWER MCQ"))
-      this.type = QType.SHORT_ANSWER;
+      this.type = QType.MULTIPLE_ANSWER_MCQ;
     else
       System.out.println("Invalid Question Type");
   }
 
   public void acceptResponse(String answer) {
-    Scanner sc = new Scanner(System.in);
-    System.out.println("Enter your answer: ");
-    setAnswer(sc.nextLine());
-    sc.close();
+    setAnswer(answer);
   }
 
   protected void getAnswer() {
-    System.out.println("Accept user response: " + answer);
+    System.out.println("User response: " + answer);
   }
 
   protected void setAnswer(String answer) {
@@ -46,11 +41,11 @@ class QuestionType {
   }
 
   public void displayQuestion() {
-    System.out.println(" Question: " + questionText);
+    System.out.println("Question: " + questionText);
   }
 
   public void displayQuestionType() {
-    System.out.println(" Question Type: " + type);
+    System.out.println("Question Type: " + type);
   }
 
 }
@@ -63,14 +58,10 @@ class ShortAnswerQuestion extends QuestionType {
 
   @Override
   public void acceptResponse(String answer) {
-    Scanner sc = new Scanner(System.in);
-    System.out.println("Enter your answer: ");
-    String s = sc.nextLine();
-    if (s.length() > 30)
+    if (answer.length() > 30)
       System.out.println("Response should be limited to 30 characters.");
     else
-      setAnswer(sc.nextLine());
-    sc.close();
+      setAnswer(answer);
   }
 }
 
@@ -85,7 +76,7 @@ class SingleAnswerMCQ extends QuestionType {
   List<String> options = new ArrayList<>();
 
   SingleAnswerMCQ() {
-    super("Single Answer MCQ", "What is the capital of France?");
+    super("SINGLE ANSWER MCQ", "What is the capital of France?");
     options.add("London");
     options.add("Paris");
     options.add("Berlin");
@@ -95,9 +86,10 @@ class SingleAnswerMCQ extends QuestionType {
   public void displayOptions() {
     char label = 'a';
     for (String option : options) {
-      System.out.print(label + ")" + option + " ");
+      System.out.print(label + ") " + option + "  ");
       label++;
     }
+    System.out.println();
   }
 }
 
@@ -106,7 +98,7 @@ class MultipleAnswerMCQ extends QuestionType {
   List<String> userResponses = new ArrayList<>();
 
   MultipleAnswerMCQ() {
-    super("Multiple Answer MCQ", "Select your favorite colors.");
+    super("MULTIPLE ANSWER MCQ", "Select your favorite colors.");
     options.add("Red");
     options.add("Green");
     options.add("Blue");
@@ -116,26 +108,26 @@ class MultipleAnswerMCQ extends QuestionType {
   public void displayOptions() {
     char label = 'a';
     for (String option : options) {
-      System.out.print(label + ")" + option + " ");
+      System.out.print(label + ") " + option + "  ");
       label++;
     }
+    System.out.println();
   }
 
   @Override
   public void acceptResponse(String answer) {
-    Scanner sc = new Scanner(System.in);
-    System.out.println("Enter your answer: ");
-    String s[] = sc.nextLine().split(" ");
-    for (String each : s) {
+    String[] parts = answer.split(" ");
+    for (String each : parts) {
       userResponses.add(each);
     }
   }
 
   @Override
   protected void getAnswer() {
-    System.out.print("Accept user response: ");
-    for (String each : s) {
+    System.out.print("User response: ");
+    for (String each : userResponses) {
       System.out.print(each + " ");
     }
+    System.out.println();
   }
 }
