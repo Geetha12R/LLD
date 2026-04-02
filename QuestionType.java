@@ -88,9 +88,33 @@ class SingleAnswerMCQ extends QuestionType {
     options.add("Berlin");
     options.add("Madrid");
   }
-  public void displayOptions(){
-    for (String option : options){
-       System.out.println(option);
+
+  public void displayOptions() {
+    char label = 'a';
+    for (String option : options) {
+      System.out.print(label + ")" + option + " ");
+      label++;
+    }
+  }
+}
+
+class MultipleAnswerMCQ extends QuestionType{
+    List<String> options = new ArrayList<>();
+
+    MultipleAnswerMCQ() {
+      super("Multiple Answer MCQ", "Select your favorite colors.");
+      options.add("Red");
+      options.add("Green");
+      options.add("Blue");
+      options.add("White");
+    }
+
+    public void displayOptions() {
+      char label = 'a';
+      for (String option : options) {
+        System.out.print(label + ")" + option + " ");
+        label++;
+      }
     }
   }
 }
