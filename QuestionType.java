@@ -13,7 +13,7 @@ class QuestionType {
 
   QuestionType(String qType, String qText, String answer) {
     this.questionText = qText;
-    this.type = QType.SHORT_ANSWER;
+    this.answer = answer;
     if (qType.trim().equals("SHORT ANSWER"))
       this.type = QType.SHORT_ANSWER;
     else if (qType.trim().equals("LONG ANSWER"))
@@ -40,6 +40,8 @@ class  ShortAnswerQuestion extends QuestionType{
 
   String answer;
 
-  ShortAnswerQuestion
+  ShortAnswerQuestion(){
+    
+  }
   
 }
