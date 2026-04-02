@@ -50,7 +50,7 @@ public class Main {
     shortQ2.displayQuestionType();
     shortQ2.displayQuestion();
     shortQ2.acceptResponse("I cannot think of anyone particular book as my favourite.");
-    shortQ2.getAnswer();
+    // shortQ2.getAnswer();
 
     System.out.println();
   }
