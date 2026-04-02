@@ -52,8 +52,8 @@ class QuestionType {
 
 class ShortAnswerQuestion extends QuestionType {
 
-  ShortAnswerQuestion() {
-    super("SHORT ANSWER", "What is the capital of India?");
+  ShortAnswerQuestion(String question) {
+    super("SHORT ANSWER", question);
   }
 
   @Override
@@ -67,20 +67,19 @@ class ShortAnswerQuestion extends QuestionType {
 
 class LongAnswerQuestion extends QuestionType {
 
-  LongAnswerQuestion() {
-    super("LONG ANSWER", "Describe your weekend plans.");
+  LongAnswerQuestion(String question) {
+    super("LONG ANSWER", question);
   }
 }
 
 class SingleAnswerMCQ extends QuestionType {
   List<String> options = new ArrayList<>();
 
-  SingleAnswerMCQ() {
-    super("SINGLE ANSWER MCQ", "What is the capital of France?");
-    options.add("London");
-    options.add("Paris");
-    options.add("Berlin");
-    options.add("Madrid");
+  SingleAnswerMCQ(String question, String[] option) {
+    super("SINGLE ANSWER MCQ", question);
+    for (String each : option) {
+      options.add(each);
+    }
   }
 
   public void displayOptions() {
@@ -97,12 +96,11 @@ class MultipleAnswerMCQ extends QuestionType {
   List<String> options = new ArrayList<>();
   List<String> userResponses = new ArrayList<>();
 
-  MultipleAnswerMCQ() {
-    super("MULTIPLE ANSWER MCQ", "Select your favorite colors.");
-    options.add("Red");
-    options.add("Green");
-    options.add("Blue");
-    options.add("White");
+  MultipleAnswerMCQ(String question, String[] option) {
+    super("MULTIPLE ANSWER MCQ", question);
+    for (String each : option) {
+      options.add(each);
+    }
   }
 
   public void displayOptions() {
