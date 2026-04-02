@@ -27,11 +27,18 @@ class QuestionType {
       System.out.println("Invalid Question Type");
   }
 
-  public String getAnswer() {
+  public void acceptResponse(String answer) {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter your answer: ");
+    setAnswer(sc.nextLine());
+    sc.close();
+  }
+
+  private String getAnswer() {
     return answer;
   }
 
-  public void setAnswer(String answer) {
+  private void setAnswer(String answer) {
     this.answer = answer;
   }
 
@@ -47,11 +54,23 @@ class QuestionType {
 
 class ShortAnswerQuestion extends QuestionType {
 
+  ShortAnswerQuestion() {
+    super("SHORT ANSWER", "What is the capital of India?");
+  }
+  @Override
+    public void acceptResponse(String answer) {
+      Scanner sc = new Scanner(System.in);
+      System.out.println("Enter your answer: ");
+      setAnswer(sc.nextLine());
+      sc.close();
+    }
+}
+
+class LongAnswerQuestion extends QuestionType {
 
   ShortAnswerQuestion() {
     super("SHORT ANSWER", "What is the capital of India?");
   }
-
-
+  
 
 }
