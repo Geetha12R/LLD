@@ -2,11 +2,11 @@
 public abstract class Message {
   private String messageText;
 
-  Message(String message) {
-    this.messageText = message;
-  }
-
   public String getMessageText() {
     return messageText;
+  }
+
+  public void sendMessage(String text) {
+    this.messageText = text;
   }
 }
