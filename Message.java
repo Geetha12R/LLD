@@ -4,19 +4,28 @@ enum MessageType {
 }
 
 public abstract class Message {
-  private String messageText;
+  private MessageType messageType;
+  private String sender;
 
-  public String getMessageText() {
-    return messageText;
+  Message(String sender, MessageType messageType) {
+    this.messageType = messageType;
+    this.sender = sender;
   }
 
-  public abstract void sendMessage(String text);
+  public String getSender() {
+    return sender;
+  }
 
-  public void displayMessageType(MessageType type) {
-    System.out.println("Message Type: " + type);
+  public abstract void displayMessage();
+
+  public void displayMessageType() {
+    System.out.println("Message Type: " + messageType);
   }
 }
 
 public class TextMessage extends Message {
+  TextMessage(String text) {
+    super(text);
+  }
 
 }
