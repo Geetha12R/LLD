@@ -5,17 +5,18 @@ public class AudioMessage extends Message {
   }
 
   @Override
-  public String displayMessage() {
-    System.out.println(getSender() + " sent a audio: " + getContent());
+  public void displayMessage() {
+    System.out.println(getSender() + " sent an audio: " + getContent());
   }
 
   @Override
-  public String sendMessage() {
-    String[] s = content.split(".");
-    if (s[s.length - 1].equals("mp3") || s[s.length - 1].equals("wav")) {
-      System.out.println("Audio message sent: " + getContent());
+  public void sendMessage() {
+    String[] s = getContent().split("\\.");
+    String ext = s[s.length - 1];
+    if (ext.equals("mp3") || ext.equals("wav")) {
+      System.out.println("Audio message sent: '" + getContent() + "'");
     } else {
-      System.out.println("Invalid content type for audio message.");
+      System.out.println("Cannot send message with content type '" + ext + "'.");
     }
   }
 

@@ -21,8 +21,8 @@ public abstract class Message {
     return sender;
   }
 
-  public abstract String displayMessage();
+  public abstract void displayMessage();
 
-  public abstract String sendMessage();
+  public abstract void sendMessage();
 
 }

@@ -5,18 +5,13 @@ public class TextMessage extends Message {
   }
 
   @Override
-  public String displayMessage() {
+  public void displayMessage() {
     System.out.println(getSender() + ": " + getContent());
   }
 
   @Override
-  public String sendMessage() {
-    TextMessage()
-    if (text.indexOf(".")) {
-      System.out.println("Invalid content type for text message.");
-    } else {
-      System.out.println("Message sent: " + getContent());
-    }
+  public void sendMessage() {
+    System.out.println("Message sent: '" + getContent() + "'");
   }
 
 }
