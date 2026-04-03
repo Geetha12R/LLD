@@ -1,7 +1,7 @@
 # Google Form Question Types 
 
 ## Goal
-The goal of this assignment is to understand and implement inheritance by designing and implementing different question types for a Google Form application.
+The goal of this project is to understand and implement inheritance by designing and implementing different question types for a Google Form application.
 
 ![questions-image](question.png)
 
