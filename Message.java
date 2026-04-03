@@ -1,31 +1,28 @@
-
-enum MessageType {
-  TEXT, IMAGE, AUDIO, VIDEO
-}
-
 public abstract class Message {
-  private MessageType messageType;
+  private String messageType;
   private String sender;
+  private String content;
 
-  Message(String sender, MessageType messageType) {
+  Message(String sender, String messageType, String content) {
     this.messageType = messageType;
     this.sender = sender;
+    this.content = content;
+  }
+
+  public void displayMessageType() {
+    System.out.println("Message Type: " + messageType + " message");
+  }
+
+  public String getContent() {
+    return content;
   }
 
   public String getSender() {
     return sender;
   }
 
-  public abstract void displayMessage();
+  public abstract String displayMessage();
 
-  public void displayMessageType() {
-    System.out.println("Message Type: " + messageType);
-  }
-}
-
-public class TextMessage extends Message {
-  TextMessage(String text) {
-    super(text);
-  }
+  public abstract String sendMessage();
 
 }
