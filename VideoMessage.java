@@ -1,4 +1,5 @@
 public class VideoMessage extends Message {
+  private String flag = "";
 
   VideoMessage(String sender, String content) {
     super(sender, "Video", content);
@@ -6,17 +7,21 @@ public class VideoMessage extends Message {
 
   @Override
   public void displayMessage() {
-    System.out.println(getSender() + " sent a video: " + getContent());
+    String[] s = getContent().split("\\.");
+    if (s[s.length - 1].equals("mp4")) {
+      System.out.println(getSender() + " sent a video: " + getContent());
+    } else {
+      flag = s[s.length - 1];
+      System.out.println("Invalid content type for video message.");
+    }
   }
 
   @Override
   public void sendMessage() {
-    String[] s = getContent().split("\\.");
-    String ext = s[s.length - 1];
-    if (ext.equals("mp4")) {
-      System.out.println("Video message sent: '" + getContent() + "'");
+    if (flag == "") {
+      System.out.println("Video message sent: " + getContent());
     } else {
-      System.out.println("Cannot send message with content type '" + ext + "'.");
+      System.out.println("Cannot send message with content type ." + flag);
     }
   }
 
