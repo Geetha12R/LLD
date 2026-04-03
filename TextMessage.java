@@ -1,17 +1,22 @@
 public class TextMessage extends Message {
 
-  TextMessage(String sender, String content) {
-    super(sender, "Text", content);
+  TextMessage(String sender, String text) {
+    super(sender, "Text", text);
   }
 
   @Override
   public String displayMessage() {
-    return getSender() + ": " + getContent();
+    System.out.println(getSender() + ": " + getContent());
   }
 
   @Override
   public String sendMessage() {
-    return "Message sent: '" + getContent() + "'";
+    TextMessage()
+    if (text.indexOf(".")) {
+      System.out.println("Invalid content type for text message.");
+    } else {
+      System.out.println("Message sent: " + getContent());
+    }
   }
 
 }

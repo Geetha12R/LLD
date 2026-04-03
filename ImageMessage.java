@@ -6,12 +6,17 @@ public class ImageMessage extends Message {
 
   @Override
   public String displayMessage() {
-    return getSender() + " sent an image: " + getContent();
+    System.out.println(getSender() + " sent an image: " + getContent());
   }
 
   @Override
   public String sendMessage() {
-    return "Image message sent: '" + getContent() + "'";
+    String[] s = content.split(".");
+    if (s[s.length - 1].equals("jpg") || s[s.length - 1].equals("png")|||| s[s.length - 1].equals("jpeg")) {
+      System.out.println("Image message sent: '" + getContent());
+    } else {
+      System.out.println("Invalid content type for audio message.");
+    }
   }
 
 }

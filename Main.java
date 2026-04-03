@@ -1,23 +1,21 @@
 public class Main {
-    public static void main(String[] args) {
+  public static void main(String[] args) {
 
-           // Create a new Message Type object
+    // Create a new Message Type object
 
-        // Test the accessor methods
-        
-        System.out.println("Display Message: " + display());
-        System.out.println("Send Message: " + send());
+    // Test the accessor methods
 
-      // Test Text message
-      
-      // Test Image message
+    System.out.println("Display Message: " + display());
+    System.out.println("Send Message: " + send());
 
-      // Test Audio message
-      
-      // Test Video message
+    // Test Text message
+    Message text = new TextMessage("Alice", "Hello, how are you?");
 
-    }
+    // Test Image message
+
+    // Test Audio message
+
+    // Test Video message
+
+  }
 }
-
-
-
