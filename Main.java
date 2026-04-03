@@ -28,7 +28,7 @@ public class Main {
     for (Message m : messages) {
       m.displayMessage();
       m.sendMessage();
-      System.outl.
+      System.out.println();
     }
   }
 }

@@ -1,22 +1,28 @@
 public class ImageMessage extends Message {
+  private boolean flag = false;
 
   ImageMessage(String sender, String content) {
     super(sender, "Image", content);
   }
 
   @Override
-  public void displayMessage() {
-    System.out.println(getSender() + " sent an image: " + getContent());
+  public String displayMessage() {
+    String[] s = getContent().split(".");
+    if (s[s.length - 1].equals("jpg") || s[s.length - 1].equals("png") || s[s.length - 1].equals("jpeg")) {
+      System.out.println(getSender() + " sent an image: " + getContent());
+    } else {
+      flag = true;
+      System.out.println("Invalid content type for image message.");
+    }
   }
 
   @Override
-  public void sendMessage() {
-    String[] s = getContent().split("\\.");
-    String ext = s[s.length - 1];
-    if (ext.equals("jpg") || ext.equals("png") || ext.equals("jpeg")) {
-      System.out.println("Image message sent: '" + getContent() + "'");
+  public String sendMessage() {
+    String[] s = getContent().split(".");
+    if (s[s.length - 1].equals("jpg") || s[s.length - 1].equals("png") || s[s.length - 1].equals("jpeg")) {
+      System.out.println("Image message sent: '" + getContent());
     } else {
-      System.out.println("Cannot send message with content type '" + ext + "'.");
+      System.out.println("Invalid content type for audio message.");
     }
   }
 
